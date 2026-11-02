@@ -32,9 +32,13 @@ def barras(ax, categorias, series, formato):
     largura = .8 / len(series)
     for i, (nome, valores, cor) in enumerate(series):
         xs = [x + i * largura - .4 + largura / 2 for x in range(len(categorias))]
-        ax.bar(xs, valores, width=largura - .03, color=cor, label=nome)
+        # sem valor nao e zero: o motor nao existe naquele idioma, entao nao ha barra
+        ax.bar(xs, [0 if v is None else v for v in valores], width=largura - .03, color=cor, label=nome)
         for x, v in zip(xs, valores):
-            ax.text(x, v, formato.format(v), ha="center", va="bottom", fontsize=9, color=SECUNDARIO)
+            if v is None:
+                ax.text(x, 0, "não roda", ha="center", va="bottom", fontsize=9, color=SECUNDARIO)
+            else:
+                ax.text(x, v, formato.format(v), ha="center", va="bottom", fontsize=9, color=SECUNDARIO)
     ax.set_xticks(range(len(categorias)), categorias)
     ax.yaxis.grid(True, color=GRADE, linewidth=.8)
     ax.set_axisbelow(True)
@@ -60,9 +64,9 @@ fig.tight_layout(); fig.savefig(FIGURAS / "riscos_por_configuracao.png", dpi=200
     ("code", '''fig, ax = plt.subplots(figsize=(7.5, 3.8))
 d = m[m.motor != "c0"]
 nomes = list(dict.fromkeys(d.motor))
-pos = lambda i, n: float(d[(d.idioma == i) & (d.motor == n)].em_revisao.iloc[0]) * 100 if len(d[(d.idioma == i) & (d.motor == n)]) else 0.0
+pos = lambda i, n: float(d[(d.idioma == i) & (d.motor == n)].em_revisao.iloc[0]) * 100 if len(d[(d.idioma == i) & (d.motor == n)]) else None
 barras(ax, [NOME_MOTOR[n] for n in nomes], [("Inglês", [pos("en", n) for n in nomes], AZUL), ("Português", [pos("pt", n) for n in nomes], LARANJA)], "{:.0f}%")
-ax.set_ylabel("Riscos em revisão (%)"); ax.set_ylim(0, 110); ax.set_title("Parte dos riscos que vai para revisão, por motor", loc="left"); ax.legend(frameon=False, loc="upper left", ncols=2)
+ax.set_ylabel("Riscos em revisão (%)"); ax.set_ylim(0, 112); ax.set_title("Parte dos riscos que vai para revisão, por motor", loc="left", pad=28); ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0, 1), ncols=2, borderaxespad=0)
 ax.tick_params(axis="x", labelsize=9); fig.tight_layout(); fig.savefig(FIGURAS / "revisao_por_motor.png", dpi=200); plt.show()'''),
     ("md", "## 3. Concordância entre motores\n\nMede se os motores dão a mesma classe aos mesmos enunciados, não se acertam."),
     ("code", 'display(ler("concordancia")); display(ler("ancora_x_motor"))'),
