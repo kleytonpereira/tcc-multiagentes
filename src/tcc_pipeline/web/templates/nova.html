@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block titulo %}Nova execução{% endblock %}
+{% block conteudo %}
+<h1>Nova execução</h1>
+<p class="sec">Envie um documento longo. A pipeline devolve os riscos de projeto de software nas 3 classes do SEI, com o trecho de onde cada um veio.</p>
+{% if erro %}<p class="erro" role="alert">{{ erro }}</p>{% endif %}
+{% if gpu %}<p class="aviso">A GPU está ocupada por um experimento. Sua execução entra na fila e começa quando ele terminar.</p>{% endif %}
+<form method="post" action="/executar" enctype="multipart/form-data">
+  <fieldset>
+    <legend>Documento</legend>
+    <p class="sec" style="margin:0">Preencha um dos três campos.</p>
+    <label for="arquivo">Arquivo ({{ extensoes|join(", ") }})</label>
+    <input type="file" id="arquivo" name="arquivo" accept="{{ extensoes|join(',') }}">
+    <label for="texto">Texto colado</label>
+    <textarea id="texto" name="texto"></textarea>
+    <label for="lote">Número do relatório do LLIS</label>
+    <input type="text" id="lote" name="lote" inputmode="numeric">
+  </fieldset>
+  <fieldset>
+    <legend>Como rodar</legend>
+    <div class="duas">
+      <div><label for="configuracao">Configuração</label>
+      <select id="configuracao" name="configuracao">
+        <option value="C2" selected>C2: extrator, analista e consolidador</option>
+        <option value="C1">C1: extrator e analista</option>
+        <option value="C0">C0: prompt único</option>
+      </select></div>
+      <div><label for="motor">Motor do analista</label>
+      <select id="motor" name="motor">
+        <option value="e5_logreg" selected>e5 + LogReg</option>
+        <option value="serafim335_logreg">Serafim-335m + LogReg (só português)</option>
+        <option value="tfidf_svm">TF-IDF + SVM</option>
+        <option value="qwen3_dinamico">Qwen3-8B dinâmico</option>
+      </select></div>
+      <div><label for="idioma">Idioma da saída</label>
+      <select id="idioma" name="idioma">
+        <option value="pt" selected>Português</option>
+        <option value="en">Inglês</option>
+      </select></div>
+    </div>
+    <p class="sec">O C0 não usa motor: a classe vem do próprio prompt.</p>
+  </fieldset>
+  <button type="submit">Enviar para a fila</button>
+</form>
+{% endblock %}

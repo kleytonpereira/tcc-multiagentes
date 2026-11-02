@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block titulo %}Execução {{ e.id }}{% endblock %}
+{% block conteudo %}
+<h1>{{ e.nome }}</h1>
+<p class="sec">{{ ESTADOS[e.estado] }}. {{ e.configuracao }}, {{ NOME_MOTOR.get(e.motor or "c0") }}, idioma {{ e.idioma }}, {{ e.criada|data }}.</p>
+{% if e.estado == "erro" %}<p class="erro" role="alert">{{ e.erro }}</p>
+{% elif e.estado == "recusado" %}
+  <p class="aviso" role="alert"><strong>Documento recusado na entrada.</strong>
+  {% for ev in r.eventos if ev.acao == "recusou" %}{{ REGRA_PT.get(ev.regra, ev.regra) }}.{% endfor %}</p>
+{% elif r %}
+  <p class="aviso">Confiança não é acerto, e o trecho mostra que o texto existe no documento, não que o risco está correto. Estes resultados não têm gabarito humano.</p>
+  <div class="linha">
+    <a class="botao leve" href="/execucoes/{{ e.id }}/baixar/md">Baixar Markdown</a>
+    <a class="botao leve" href="/execucoes/{{ e.id }}/baixar/json">Baixar JSON</a>
+    {% if so_revisao %}<a class="botao leve" href="/execucoes/{{ e.id }}">Ver todos os {{ total }}</a>
+    {% else %}<a class="botao leve" href="/execucoes/{{ e.id }}?so_revisao=true">Só os marcados para revisão</a>{% endif %}
+  </div>
+  {% if not total %}<p class="painel">Nenhum risco de projeto de software encontrado neste documento.</p>{% endif %}
+  {% for classe in CLASSES %}
+    {% set grupo = riscos|selectattr("classe", "equalto", classe)|list %}
+    {% if grupo %}
+    <h2>{{ CLASSE_PT[classe] }} ({{ grupo|length }})</h2>
+    {% for x in grupo %}
+      {% set hist = revisoes.get(x.id, []) %}
+      <article id="{{ x.id }}" class="painel{% if x.revisao %} revisar{% endif %}">
+        <p style="margin-top:0"><strong>{{ x.id }}.</strong> {{ x.enunciado }}</p>
+        {% for t in x.trechos %}<blockquote>{{ t }}</blockquote>{% endfor %}
+        <p class="sec">
+          {% if e.configuracao == "C0" %}Confiança não disponível{% else %}Confiança {{ "%.2f"|format(x.confianca) }}{% endif %}
+          {% if x.fundidos > 1 %} · {{ x.fundidos }} riscos fundidos{% endif %}
+          {% if x.possiveis_duplicatas %} · parecido com {{ x.possiveis_duplicatas|join(", ") }}{% endif %}
+        </p>
+        {% if x.revisao %}<p><span class="etiqueta revisar">Revisar</span> {% for m in x.motivos_revisao %}{{ MOTIVO_PT.get(m, m) }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
+        {% if hist %}<p><strong>{{ ACOES[hist[0].acao] }}</strong>{% if hist[0].classe %}: {{ CLASSE_PT[hist[0].classe] }}{% endif %} em {{ hist[0].data|data }}{% if hist[0].comentario %}. {{ hist[0].comentario }}{% endif %}{% if hist|length > 1 %} <span class="sec">({{ hist|length }} decisões registradas)</span>{% endif %}</p>{% endif %}
+        <details>
+          <summary>Revisar este risco</summary>
+          <form method="post" action="/execucoes/{{ e.id }}/riscos/{{ x.id }}/revisao">
+            <label class="opcao"><input type="radio" name="acao" value="confirmar" required> Confirmar</label>
+            <label class="opcao"><input type="radio" name="acao" value="corrigir"> Corrigir a classe</label>
+            <label class="opcao"><input type="radio" name="acao" value="rejeitar"> Rejeitar</label>
+            <label for="classe-{{ x.id }}">Classe correta, se for corrigir</label>
+            <select id="classe-{{ x.id }}" name="classe"><option value=""></option>{% for c in CLASSES %}<option value="{{ c }}">{{ CLASSE_PT[c] }}</option>{% endfor %}</select>
+            <label for="comentario-{{ x.id }}">Comentário</label>
+            <input type="text" id="comentario-{{ x.id }}" name="comentario">
+            <p><button type="submit">Registrar</button></p>
+          </form>
+        </details>
+      </article>
+    {% endfor %}
+    {% endif %}
+  {% endfor %}
+  <h2>Números dos guardrails</h2>
+  <div class="tabela"><table>
+    <thead><tr><th>Medida</th><th class="num">Quantidade</th></tr></thead>
+    <tbody>
+    {% set c = r.contagem or {} %}
+    <tr><td>Riscos extraídos</td><td class="num">{{ c.extraidos or 0 }}</td></tr>
+    <tr><td>Descartados</td><td class="num">{{ c.descartados or 0 }}</td></tr>
+    <tr><td>Fundidos</td><td class="num">{{ c.fundidos or 0 }}</td></tr>
+    <tr><td>Riscos finais</td><td class="num">{{ c.finais or 0 }}</td></tr>
+    <tr><td>Em revisão</td><td class="num">{{ c.em_revisao or 0 }}</td></tr>
+    {% for k, v in r.eventos_por_regra.items() %}{% set p = k.split(":") %}<tr><td>{{ p[0] }}: {{ REGRA_PT.get(p[1], p[1]) }}</td><td class="num">{{ v }}</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}Enunciado {{ n }} de {{ total }}{% endblock %}
+{% block conteudo %}
+<h1>Enunciado {{ n }} de {{ total }}</h1>
+<p class="sec">{{ respondidas }} respondidas. <a href="/auditoria">Voltar</a></p>
+<div class="painel"><p style="margin-top:0"><strong>{{ linha.enunciado }}</strong></p><blockquote>{{ linha.trecho }}</blockquote></div>
+{% macro sn(campo, pergunta) %}
+<fieldset><legend>{{ pergunta }}</legend>
+  <label class="opcao"><input type="radio" name="{{ campo }}" value="S" required {% if resp.get(campo) == "S" %}checked{% endif %}> Sim</label>
+  <label class="opcao"><input type="radio" name="{{ campo }}" value="N" {% if resp.get(campo) == "N" %}checked{% endif %}> Não</label>
+</fieldset>
+{% endmacro %}
+<form method="post">
+  {{ sn("c1_evento_incerto_com_causa", "C1. Descreve um evento incerto com causa identificável, e não só um efeito?") }}
+  {{ sn("c2_desenvolvimento_de_software", "C2. É risco de desenvolvimento de software?") }}
+  {{ sn("c3_risco_unico", "C3. Contém um único risco?") }}
+  <fieldset><legend>Classe, pela origem do risco (em branco se C2 for Não)</legend>
+    {% for letra, nome in [("A","Engenharia de Produto"),("B","Ambiente de Desenvolvimento"),("C","Restrições de Programa")] %}
+    <label class="opcao"><input type="radio" name="classe_humana" value="{{ letra }}" {% if resp.get("classe_humana") == letra %}checked{% endif %}> {{ letra }}, {{ nome }}</label>
+    {% endfor %}
+    <label class="opcao"><input type="radio" name="classe_humana" value="" {% if not resp.get("classe_humana") %}checked{% endif %}> Em branco</label>
+  </fieldset>
+  <label for="observacao">Observação</label>
+  <input type="text" id="observacao" name="observacao" value="{{ resp.get('observacao', '') }}">
+  <p class="linha"><button type="submit" {% if concluida %}disabled{% endif %}>Salvar e seguir</button></p>
+</form>
+{% endblock %}

@@ -1,0 +1,27 @@
+# Configuracao padrao da pipeline. Valores de ESPECIFICACAO-PIPELINE.md.
+idioma_execucao = "pt"   # "pt" ou "en"
+
+[extrator]
+modelo = "qwen3:8b"
+usar_ancoras = true
+janela_palavras = 600
+sobreposicao_palavras = 100
+num_ctx = 4096
+num_predict = 1536
+temperatura = 0
+seed = 42
+novas_tentativas = 2
+
+[guardrails]
+tamanho_maximo_caracteres = 500000
+limiar_trecho = 90
+max_janelas = 60                # acima disto o G1 recusa: 60 janelas ja sao mais de 30 mil palavras
+tempo_maximo_chamada_s = 300    # sem resposta neste tempo, a chamada conta como falha
+verificar_sustentacao = false   # NLI na CPU que so marca; vale so se a auditoria mostrar ganho
+
+[consolidador]
+limiar_texto = 0.85    # junta: mesmo criterio de quase-duplicata do corpus
+limiar_sentido = 0.90  # so marca, comparando os trechos com e5 (decisao original)
+
+[analista]
+motor = "e5_logreg"

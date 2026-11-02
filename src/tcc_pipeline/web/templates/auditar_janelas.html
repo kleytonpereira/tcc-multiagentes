@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Janela {{ n }} de {{ total }}{% endblock %}
+{% block conteudo %}
+<h1>Janela {{ n }} de {{ total }}</h1>
+<p class="sec">{{ respondidas }} respondidas. <a href="/auditoria">Voltar</a></p>
+<div class="painel"><blockquote>{{ linha.texto }}</blockquote></div>
+<form method="post">
+  <fieldset><legend>Este texto trata de desenvolvimento de software?</legend>
+    <label class="opcao"><input type="radio" name="trata_de_desenvolvimento_de_software" value="S" required {% if resp.get("trata_de_desenvolvimento_de_software") == "S" %}checked{% endif %}> Sim</label>
+    <label class="opcao"><input type="radio" name="trata_de_desenvolvimento_de_software" value="N" {% if resp.get("trata_de_desenvolvimento_de_software") == "N" %}checked{% endif %}> Não</label>
+  </fieldset>
+  <label for="observacao">Observação: se sim, há nele algum risco de projeto?</label>
+  <input type="text" id="observacao" name="observacao" value="{{ resp.get('observacao', '') }}">
+  <p class="linha"><button type="submit" {% if concluida %}disabled{% endif %}>Salvar e seguir</button></p>
+</form>
+{% endblock %}

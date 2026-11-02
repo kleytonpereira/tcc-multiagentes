@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% block cabeca %}{% endblock %}
+<title>{% block titulo %}Pipeline de riscos{% endblock %}</title>
+<link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+<header>
+  <strong>Pipeline de riscos</strong>
+  <nav aria-label="Principal">
+    <a href="/">Nova execução</a>
+    <a href="/historico">Histórico</a>
+    <a href="/comparar">Comparar</a>
+    <a href="/auditoria">Auditoria</a>
+  </nav>
+</header>
+<main>{% block conteudo %}{% endblock %}</main>
+</body>
+</html>

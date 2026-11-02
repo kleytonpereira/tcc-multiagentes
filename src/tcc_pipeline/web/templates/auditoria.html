@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titulo %}Auditoria{% endblock %}
+{% block conteudo %}
+<h1>Auditoria cega</h1>
+<p class="sec">Julgue cada linha pelo que está escrito. A tela não mostra de onde a linha veio, a classe dada pelo sistema nem a confiança. Depois de concluir, as respostas não mudam mais.</p>
+{% for l in linhas %}
+<div class="painel">
+  <h2 style="margin-top:0">{{ l.titulo }}</h2>
+  {% if l.total is none %}<p class="sec">A planilha ainda não foi gerada: ela sai quando a avaliação terminar.</p>
+  {% elif l.concluida %}<p>Concluída: {{ l.respondidas }} de {{ l.total }} respondidas.</p>
+  {% else %}
+    <p>{{ l.respondidas }} de {{ l.total }} respondidas.</p>
+    <div class="linha">
+      <a class="botao" href="/auditoria/{{ l.nome }}/1">{% if l.respondidas %}Continuar{% else %}Começar{% endif %}</a>
+      {% if l.respondidas == l.total %}<form method="post" action="/auditoria/{{ l.nome }}/concluir"><button type="submit" class="leve">Concluir e gravar</button></form>{% endif %}
+    </div>
+  {% endif %}
+</div>
+{% endfor %}
+{% endblock %}

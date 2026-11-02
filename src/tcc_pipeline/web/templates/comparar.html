@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titulo %}Comparar{% endblock %}
+{% block conteudo %}
+<h1>Comparar execuções</h1>
+{% macro nome(e) %}#{{ e.id }} {{ e.nome }}, {{ e.configuracao }}, {{ NOME_MOTOR.get(e.motor or "c0") }}, {{ e.idioma }}{% endmacro %}
+{% if prontas|length < 2 %}<p class="painel">São precisas ao menos duas execuções concluídas.</p>{% else %}
+<form method="get" class="duas">
+  <div><label for="a">Execução A</label><select id="a" name="a">{% for e in prontas %}<option value="{{ e.id }}" {% if e.id == a %}selected{% endif %}>{{ nome(e) }}</option>{% endfor %}</select></div>
+  <div><label for="b">Execução B</label><select id="b" name="b">{% for e in prontas %}<option value="{{ e.id }}" {% if e.id == b %}selected{% endif %}>{{ nome(e) }}</option>{% endfor %}</select></div>
+  <p><button type="submit">Comparar</button></p>
+</form>
+{% endif %}
+{% if comp %}
+  {% if not comp.mesmo_documento %}<p class="aviso">Os documentos são diferentes: a comparação por enunciado não faz sentido aqui.</p>{% endif %}
+  <p class="aviso">Concordar não é acertar: sem gabarito, não dá para saber qual execução está certa.</p>
+  <div class="tabela"><table>
+    <thead><tr><th>Medida</th><th class="num">A</th><th class="num">B</th></tr></thead>
+    <tbody>
+    {% for rot, k in [("Riscos extraídos","extraidos"),("Descartados","descartados"),("Fundidos","fundidos"),("Riscos finais","finais"),("Em revisão","em_revisao")] %}
+    <tr><td>{{ rot }}</td><td class="num">{{ comp.ca.get(k, 0) }}</td><td class="num">{{ comp.cb.get(k, 0) }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <h2>Mesmos enunciados ({{ comp.comuns|length }}), com a mesma classe em {{ comp.iguais }}</h2>
+  {% if comp.comuns %}<div class="tabela"><table>
+    <thead><tr><th>Enunciado</th><th>Classe em A</th><th>Classe em B</th><th>Situação</th></tr></thead>
+    <tbody>{% for c in comp.comuns %}<tr><td>{{ c.enunciado }}</td><td>{{ CLASSE_PT[c.a.classe] }}</td><td>{{ CLASSE_PT[c.b.classe] }}</td><td>{% if c.iguais %}Igual{% else %}<strong>Diferente</strong>{% endif %}</td></tr>{% endfor %}</tbody>
+  </table></div>{% endif %}
+  {% if comp.so_a %}<h2>Só em A ({{ comp.so_a|length }})</h2>{% for x in comp.so_a %}<p class="painel">{{ x.enunciado }}</p>{% endfor %}{% endif %}
+  {% if comp.so_b %}<h2>Só em B ({{ comp.so_b|length }})</h2>{% for x in comp.so_b %}<p class="painel">{{ x.enunciado }}</p>{% endfor %}{% endif %}
+{% endif %}
+{% endblock %}

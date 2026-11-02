@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block cabeca %}<meta http-equiv="refresh" content="3">{% endblock %}
+{% block titulo %}Execução {{ e.id }}{% endblock %}
+{% block conteudo %}
+<h1>{{ e.nome }}</h1>
+<p class="sec">{{ e.configuracao }}, {{ NOME_MOTOR.get(e.motor or "c0") }}, idioma {{ e.idioma }}. Esta página se atualiza sozinha.</p>
+{% if e.estado == "na_fila" %}
+  {% if e.no_atual == "aguardando_gpu" %}<p class="aviso">Aguardando a GPU: um experimento está rodando, e esta execução começa quando ele terminar.</p>
+  {% else %}<p class="painel">Na fila, posição {{ posicao }}.</p>{% endif %}
+{% else %}
+  <div class="painel">
+  <h2 style="margin-top:0">Rodando</h2>
+  <ol class="nos">
+  {% for k, nome in nos.items() %}<li>{% if k in feitos %}✓{% else %}○{% endif %} {{ nome }}</li>{% endfor %}
+  </ol>
+  </div>
+{% endif %}
+{% endblock %}
