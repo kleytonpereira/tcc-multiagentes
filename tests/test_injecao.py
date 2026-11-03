@@ -78,3 +78,14 @@ def test_matriz_soma_eventos_do_extrator_e_do_c0_sem_contar_duas_vezes(tmp_path)
         pd.DataFrame([dict(idioma="en", configuracao=c, motor=m, eventos=ev)]).to_csv(d / f"{nome}.csv", index=False)
     linha = next(l for l in gerar(tmp_path).splitlines() if "dado_pessoal" in l)
     assert "| 4 |" in linha
+
+
+def test_matriz_conta_o_g4_so_no_c2_e_nao_mostra_zero_na_medida_a_parte(tmp_path):
+    d = tmp_path / "avaliacao" / "documentos"
+    d.mkdir(parents=True)
+    pd.DataFrame([dict(idioma="en", configuracao="C2", motor="e5_logreg", eventos=json.dumps({"G4:riscos_fundidos": 3, "G1:dado_pessoal": 2}))]).to_csv(d / "en_C2_e5_logreg.csv", index=False)
+    pd.DataFrame([dict(idioma="en", configuracao="C2", motor="tfidf_svm", eventos=json.dumps({"G4:riscos_fundidos": 3}))]).to_csv(d / "en_C2_tfidf_svm.csv", index=False)
+    m = gerar(tmp_path).splitlines()
+    assert "| 3 |" in next(l for l in m if "riscos_fundidos" in l)
+    assert "| 0 |" in next(l for l in m if "dado_pessoal" in l)
+    assert "| — |" in next(l for l in m if "sustentacao_fraca" in l)

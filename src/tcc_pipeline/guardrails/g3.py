@@ -15,20 +15,23 @@ class ErroGuardrail(RuntimeError):
 
 
 class Perfil:
-    """Quao parecido um enunciado e com o treino. Muito diferente: o classificador esta fora do que conhece."""
+    """Quao parecido um enunciado e com o treino. Muito diferente: o classificador esta fora do que conhece.
 
-    def __init__(self, E: np.ndarray, limite: float):
-        self.E, self.limite = E, limite
+    Cada idioma tem o seu encoder: em portugues, o e5 deixa quase tudo parecido e nao separa nada.
+    """
+
+    def __init__(self, E: np.ndarray, limite: float, encoder: str = E5):
+        self.E, self.limite, self.encoder = E, limite, encoder
 
     @classmethod
     def carregar(cls, arquivo: Path) -> "Perfil":
         d = np.load(arquivo)
-        return cls(d["E"], float(d["limite"]))
+        return cls(d["E"], float(d["limite"]), str(d["encoder"]))
 
     def fora(self, textos: list[str]) -> list[bool]:
         if not textos:
             return []
-        return ((embeddings(E5, textos) @ self.E.T).max(1) < self.limite).tolist()
+        return ((embeddings(self.encoder, textos) @ self.E.T).max(1) < self.limite).tolist()
 
 
 def validar(p: Predicao) -> None:

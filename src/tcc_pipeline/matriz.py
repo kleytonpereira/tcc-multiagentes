@@ -40,29 +40,41 @@ INTERRUPCOES = [
 ]
 
 
-def _contagens(pasta: Path) -> pd.DataFrame | None:
-    """Eventos por regra, separados por extrator e C0, nos relatorios da avaliacao."""
-    arqs = sorted((pasta / "avaliacao" / "documentos").glob("*_C[01]_*.csv")) if (pasta / "avaliacao" / "documentos").exists() else []
-    linhas = []
-    for f in arqs:
+# G4 so age na configuracao C2. Nas outras, conta extrator e C0: os mesmos documentos, sem repetir por motor.
+REGRAS_C2 = {r for r, v in REGRAS.items() if v[0] == "G4"}
+MEDIDAS_A_PARTE = {"sustentacao_fraca"}
+
+
+def _contagens(pasta: Path) -> pd.Series | None:
+    """Disparos por regra nos relatorios da avaliacao, sem contar a mesma extracao uma vez por motor."""
+    docs = pasta / "avaliacao" / "documentos"
+    if not docs.exists():
+        return None
+    total: dict[str, int] = {}
+    for f in sorted(docs.glob("*.csv")):
         d = pd.read_csv(f)
-        if d.configuracao.iloc[0] == "C1" and d.motor.iloc[0] != "e5_logreg":
+        conf, motor = d.configuracao.iloc[0], d.motor.iloc[0]
+        c2 = conf == "C2" and motor == "e5_logreg"
+        base = conf == "C0" or (conf == "C1" and motor == "e5_logreg")
+        if not (c2 or base):
             continue
-        for _, l in d.iterrows():
-            ev = json.loads(l.eventos) if isinstance(l.eventos, str) else {}
-            linhas += [dict(idioma=l.idioma, configuracao=l.configuracao, regra=k.split(":")[1], n=v) for k, v in ev.items()]
-    return pd.DataFrame(linhas) if linhas else None
+        for ev in d.eventos:
+            for k, v in (json.loads(ev) if isinstance(ev, str) else {}).items():
+                regra = k.split(":")[1]
+                if (regra in REGRAS_C2) == c2:
+                    total[regra] = total.get(regra, 0) + v
+    return pd.Series(total, dtype=int) if total else None
 
 
 def gerar(pasta: Path) -> str:
     c = _contagens(pasta)
-    total = c.groupby("regra").n.sum() if c is not None else {}
     lin = ["# Matriz de guardrails", "",
-           "Gerada por `scripts/gerar_matriz.py`, a partir dos resultados salvos. **Disparos** somam extrator e C0, nos dois idiomas, nos 148 relatórios.",
+           "Gerada por `scripts/gerar_matriz.py`, a partir dos resultados salvos. **Disparos** somam os dois idiomas nos 148 relatórios: extrator e C0 para G1, G2 e G3; C2 com e5 para G4.",
            "Zero disparos não prova que o guardrail funciona, por isso cada um tem teste de falha provocada.", "",
            "| Ponto | Regra | Ameaça | Ação | Disparos | Teste |", "|---|---|---|---|---|---|"]
     for regra, (ponto, ameaca, acao, arq, teste) in REGRAS.items():
-        lin.append(f"| {ponto} | `{regra}` | {ameaca} | {acao} | {int(total.get(regra, 0)) if c is not None else '—'} | `{arq}::{teste}` |")
+        disparos = "—" if c is None or regra in MEDIDAS_A_PARTE else int(c.get(regra, 0))
+        lin.append(f"| {ponto} | `{regra}` | {ameaca} | {acao} | {disparos} | `{arq}::{teste}` |")
     lin += ["", "## O que interrompe a execução", "", "| Ponto | Caso | Teste |", "|---|---|---|"]
     lin += [f"| {p} | {x} | `{a}::{t}` |" for p, x, a, t in INTERRUPCOES]
     resumo = pasta / "injecao" / "resumo.csv"

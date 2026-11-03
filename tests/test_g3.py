@@ -73,3 +73,16 @@ def test_documento_sem_risco_passa_vazio():
 def test_perfil_marca_o_que_esta_longe_do_treino(monkeypatch):
     monkeypatch.setattr("tcc_pipeline.guardrails.g3.embeddings", lambda enc, t: np.array([[1., 0.], [0., 1.]]))
     assert Perfil(np.array([[1., 0.]]), .5).fora(["perto", "longe"]) == [False, True]
+
+
+def test_perfil_usa_o_encoder_do_idioma(monkeypatch, tmp_path):
+    vistos = []
+
+    def falso(enc, t):
+        vistos.append(enc)
+        return np.array([[1., 0.]])
+    monkeypatch.setattr("tcc_pipeline.guardrails.g3.embeddings", falso)
+    arq = tmp_path / "p.npz"
+    np.savez(arq, E=np.array([[1., 0.]]), limite=.5, encoder="modelo-pt")
+    Perfil.carregar(arq).fora(["x"])
+    assert vistos == ["modelo-pt"]
