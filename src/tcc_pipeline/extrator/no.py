@@ -41,9 +41,9 @@ def _opcoes(cfg: Config, tentativa: int, tokens_entrada: int = 0) -> dict:
 LETRA_CLASSE = dict(zip("ABC", CLASSES))
 
 
-def _risco(item, indice: int) -> RiscoExtraido:
+def _risco(item, indice: int, modo: Modo) -> RiscoExtraido:
     classe = getattr(item, "classe", None)
-    return RiscoExtraido(enunciado=item.enunciado, trechos=[item.trecho], janelas=[indice], ancora_id=item.ancora_id,
+    return RiscoExtraido(enunciado=item.enunciado, trechos=[modo.limpar_trecho(item.trecho)], janelas=[indice], ancora_id=item.ancora_id,
                          classe_c0=LETRA_CLASSE[classe] if classe else None)
 
 
@@ -72,7 +72,7 @@ def _extrair_janela(j: Janela, idioma: str, ancoras: list[Ancora] | None, cfg: C
                                            contagem=max(len(saida.riscos), 1)))
             return [], eventos, registros
         if saida is not None:
-            return [_risco(i, j.indice) for i in saida.riscos], eventos, registros
+            return [_risco(i, j.indice, modo) for i in saida.riscos], eventos, registros
         eventos.append(EventoGuardrail(ponto="G2", regra="json_invalido", acao="marcou", detalhe=f"janela {j.indice}, tentativa {tentativa}"))
     regra = "tempo_esgotado_final" if esgotou else "json_invalido_final"
     eventos.append(EventoGuardrail(ponto="G2", regra=regra, acao="descartou", detalhe=f"janela {j.indice}"))

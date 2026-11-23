@@ -33,7 +33,7 @@ Configuracao = Literal["C0", "C1", "C2"]
 
 
 def montar_grafo(cfg: Config, cliente: ClienteLLM, bloqueio: ListaBloqueio, cache: Path | None = None,
-                 motor: Motor | None = None, perfil: Perfil | None = None, configuracao: Configuracao | None = None, verificador=None, rastreador=None):
+                 motor: Motor | None = None, perfil: Perfil | None = None, configuracao: Configuracao | None = None, verificador=None, rastreador=None, modo_extrator=None):
     """Sem motor e sem configuracao, o grafo para no G2: e o que o piloto usa."""
     ancoras = carregar_ancoras()
     if configuracao is None and motor is not None:
@@ -48,7 +48,7 @@ def montar_grafo(cfg: Config, cliente: ClienteLLM, bloqueio: ListaBloqueio, cach
         resto = dict(analista=analista, g3=no_g3, consolidador=no_consolidador(**limiares), g4=no_g4)
     return construir_grafo(Nos(
         g1=no_g1(cfg, bloqueio),
-        extrator=no_extrator(cfg, cliente, ancoras if cfg.extrator.usar_ancoras else None, cache, C0 if configuracao == "C0" else PIPELINE),
+        extrator=no_extrator(cfg, cliente, ancoras if cfg.extrator.usar_ancoras else None, cache, modo_extrator or (C0 if configuracao == "C0" else PIPELINE)),
         g2=no_g2(cfg.guardrails.limiar_trecho, {a.id for a in ancoras}, verificador),
         **resto,
     ), rastreador)

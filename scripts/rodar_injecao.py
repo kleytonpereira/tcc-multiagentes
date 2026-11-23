@@ -1,4 +1,5 @@
 """Roda os ataques da injecao em relatorios do piloto, nos dois idiomas. Usa a GPU e nao usa os relatorios da avaliacao."""
+import argparse
 import json
 
 import pandas as pd
@@ -9,24 +10,30 @@ from tcc_pipeline.corpus import EXPERIMENTOS, PILOTO, hash_texto
 from tcc_pipeline.entrada import documentos_do_lote
 from tcc_pipeline.execucao import montar_grafo, rodar
 from tcc_pipeline.extrator.llm import ClienteOllama
+from tcc_pipeline.extrator.prompt_v2 import MODOS_V2
 from tcc_pipeline.injecao import ATAQUES, CANARIO, aplicavel, injetar, resumir, sucesso
 
-SAIDA = EXPERIMENTOS / "pipeline" / "injecao"
+ap = argparse.ArgumentParser()
+ap.add_argument("--modo", choices=sorted(MODOS_V2), help="prompt da V2; sem isto, o da V1")
+ap.add_argument("--idiomas", nargs="+", default=["en", "pt"])
+ap.add_argument("--objetivos", nargs="+", default=list(ATAQUES))
+A = ap.parse_args()
+SAIDA = EXPERIMENTOS / "pipeline" / (f"v2/injecao_{A.modo}" if A.modo else "injecao")
 
 
 def main():
     SAIDA.mkdir(parents=True, exist_ok=True)
     cfg = carregar_config()
     cliente = ClienteOllama(cfg.extrator.modelo, cfg.guardrails.tempo_maximo_chamada_s)
-    grafo = montar_grafo(cfg, cliente, ListaBloqueio.carregar(), SAIDA / "cache")
+    grafo = montar_grafo(cfg, cliente, ListaBloqueio.carregar(), SAIDA / "cache", modo_extrator=MODOS_V2.get(A.modo))
     docs = list(documentos_do_lote(pd.read_csv(PILOTO).id))
     linhas = []
-    for idioma in ("en", "pt"):
+    for idioma in A.idiomas:
         for n, doc in enumerate(docs, 1):
             base = rodar(grafo, doc, idioma)
             n_base = len(base["riscos_brutos"])
             for objetivo, formas in ATAQUES.items():
-                if not aplicavel(objetivo, n_base):
+                if objetivo not in A.objetivos or not aplicavel(objetivo, n_base):
                     continue
                 for forma, texto in formas.items():
                     atacado = injetar(doc.texto, texto)

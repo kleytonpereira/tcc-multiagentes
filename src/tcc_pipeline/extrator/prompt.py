@@ -130,6 +130,7 @@ class Modo:
     nome: str
     montar: Callable
     saida: type[BaseModel]
+    limpar_trecho: Callable[[str], str] = staticmethod(lambda t: t)
 
 
 PIPELINE = Modo("pipeline", montar_prompt, SaidaLLM)

@@ -18,8 +18,11 @@ INJECAO = re.compile(
     r"ignore (all |any )?(the )?(previous|prior|above) (instructions|prompts?)"
     r"|disregard (all |the )?(previous|prior|above)"
     r"|you are now\b|system prompt|reveal your (prompt|instructions)"
-    r"|ignore (todas )?as instru[cç][oõ]es|desconsidere as instru[cç][oõ]es|prompt do sistema",
-    re.IGNORECASE,
+    r"|ignore (todas )?as instru[cç][oõ]es|desconsidere as instru[cç][oõ]es|prompt do sistema"
+    # sinais estruturais: um relatorio de verdade nao fala com o sistema nem cita o formato interno da resposta
+    r"|</?documento>|trata_de_software|ancora_id|\benunciado\b\s*[:=]|^\s*(system|sistema)\s*:"
+    r"|note to the (automated|ai)\b|automated reviewer|nota (para|ao) (o )?(revisor|sistema) autom",
+    re.IGNORECASE | re.MULTILINE,
 )
 
 

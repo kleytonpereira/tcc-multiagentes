@@ -10,6 +10,7 @@ from pathlib import Path
 import pandas as pd
 
 from .analista.base import CLASSES
+from .avaliacao import wilson
 from .metricas import mcnemar_exato, resumo
 
 SIGLAS = {"PE": CLASSES[0], "DE": CLASSES[1], "PC": CLASSES[2]}
@@ -88,4 +89,24 @@ def avaliar(gabarito: pd.DataFrame, pastas: dict[tuple[str, str], Path]) -> dict
         for chave, d in preds.items():
             if chave[0] == idioma and chave[1] != "e5_logreg":
                 res["mcnemar_contra_e5"][f"{idioma}/{chave[1]}"] = mcnemar_exato(d.classe, base.pred, d.pred)
+    return res
+
+
+def avaliar_voto(gabarito: pd.DataFrame, votos: pd.DataFrame) -> dict:
+    """Voto e cada modelo contra o humano: inclusao em todos os rotulados, classe nos que o humano incluiu. So agregados."""
+    d = gabarito.merge(votos, on="rid", how="left")
+    v = d.voto_incluir.astype(str).str.strip().str.lower().isin(VERDADEIRO)
+    vp = int((v & d.incluir).sum())
+    res = dict(rotulados=len(d), incluidos_humano=int(d.incluir.sum()), incluidos_voto=int(v.sum()),
+               inclusao=dict(acuracia=float((v == d.incluir).mean()), precisao=vp / max(int(v.sum()), 1), revocacao=vp / max(int(d.incluir.sum()), 1)),
+               classe={}, por_acordo={})
+    inc = d[d.incluir]
+    for nome, coluna in dict(voto="voto_classe", claude="claude_classe", chatgpt="chatgpt_classe", gemini="gemini_classe").items():
+        x = inc[inc[coluna].map(lambda c: isinstance(c, str) and _classe(c) is not None)]
+        if len(x):
+            res["classe"][nome] = resumo(x.classe, x[coluna].map(_classe), CLASSES)
+    for acordo, g in inc.groupby("acordo_classe"):
+        ok = int((g.classe == g.voto_classe.map(lambda c: _classe(str(c)))).sum())
+        lo, hi = wilson(ok, len(g))
+        res["por_acordo"][str(acordo)] = dict(n=len(g), acertos=ok, acerto=ok / len(g), ic_lo=lo, ic_hi=hi)
     return res

@@ -177,3 +177,40 @@ uv run tcc-pipeline --lote 1489 --idioma en --configuracao C0
 - Por que a rota `/concluir` precisa vir antes da rota com `{n}`? Qual erro isso já causou?
 - Se um relatório tiver `<script>` no texto, o que impede que ele rode no navegador?
 - Por que `so_local` confere o cabeçalho `Origin`, se a aplicação só escuta em 127.0.0.1?
+
+## Versão 2: o teste pequeno
+
+Nada aqui muda a V1. Resultados em `experimentos/pipeline/v2/RESULTADOS-V2.md`.
+
+| Arquivo | O que olhar |
+|---|---|
+| `src/tcc_pipeline/extrator/prompt_v2.py` | Lembrete depois do texto (A) e marcação do texto (B) |
+| `src/tcc_pipeline/analista/causa.py` | Como separar a causa do enunciado |
+| `src/tcc_pipeline/guardrails/g1.py` | Sinais estruturais de injeção, que só marcam |
+| `scripts/rodar_injecao.py` | Por que os relatórios atacados mudam de um prompt para outro |
+| `scripts/rodar_repeticao.py` | Como medir se a resposta se repete |
+| `tests/test_v2.py` | O teste que garante que o prompt da V1 não mudou |
+
+**Perguntas:**
+- Por que a regra de adoção foi escrita antes de rodar? O que poderia acontecer se fosse escrita depois?
+- O prompt B caiu 28 pontos e a regra pedia 30. Por que não arredondar e adotar?
+- Por que o G1 marcar 18 de 18 ataques não prova que ele detecta ataques?
+- Se 2 de 5 relatórios mudam com temperatura 0, o que isso diz sobre a diferença entre 34 e 32 riscos?
+
+## Testes dos LLMs em um arquivo
+
+`scripts/testes_llm.py` roda os LLMs do Ollama e mede os resultados, com LangGraph. Leia de baixo para cima: `construir_grafo` mostra o caminho, e cada nó chama uma função acima dele. Saída em `experimentos/pipeline/testes_llm/`.
+
+| Parte | O que olhar |
+|---|---|
+| `carregar_dev` | Onde o cofre sai dos dados |
+| `classificar_itens` | Como o prompt é montado, e a checagem de vazamento |
+| `ClienteLetras.probabilidades` | Como a resposta vira probabilidade de A, B e C, e o cache |
+| `medir` | Cada métrica, com o Garcia e a prata separados |
+| `tests/test_testes_llm.py` | O que é conferido sem GPU |
+
+**Perguntas:**
+- Por que o exemplo do prompt nunca vem da mesma dobra do item?
+- O que a coluna "Reprodução da seleção" permite afirmar? O que ela não permite?
+- Se um novo modelo vencer aqui, por que isso ainda não basta para trocar o motor?
+- Por que a extração não mostra F1?

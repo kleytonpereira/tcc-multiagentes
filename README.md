@@ -30,6 +30,20 @@ uv run tcc-pipeline-web
 
 Abra http://127.0.0.1:8765. Ela só escuta na própria máquina e não tem login. As execuções entram em fila, uma por vez, e esperam se um experimento estiver usando a GPU.
 
+## Testes dos LLMs
+
+Roda os modelos do Ollama, mede e escreve `RELATORIO.md` em `experimentos/pipeline/testes_llm/`. Usa só o desenvolvimento e o piloto.
+
+```bash
+uv run --no-sync python scripts/testes_llm.py classificacao --modelos qwen3:8b llama3.1:8b --estrategias dinamico estatico
+```
+
+```bash
+uv run --no-sync python scripts/testes_llm.py extracao --modelos qwen3:8b --relatorios 3
+```
+
+Na classificação, cada combinação de modelo e estratégia leva cerca de 30 minutos nos 588 itens; use `--amostra 30` para conferir o funcionamento. Na extração, conte cerca de 5 minutos por relatório. As respostas ficam em cache: se a rodada parar, rode de novo.
+
 ## Rastreamento opcional
 
 Para ver cada nó no Langfuse local, crie as chaves de um projeto na tela do Langfuse e coloque no arquivo `.env` desta pasta, que fica fora do git:
