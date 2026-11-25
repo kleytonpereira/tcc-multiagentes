@@ -1,0 +1,218 @@
+{
+ "meta": 0.8,
+ "min_itens": 30,
+ "motores": {
+  "TF-IDF palavras + SVM linear": {
+   "limiar": 0.6,
+   "curva": [
+    {
+     "limiar": 0.4,
+     "n": 455,
+     "sem_revisao": 0.7738095238095238,
+     "concordancia": 0.7164835164835165,
+     "n_garcia": 153,
+     "acerto_garcia": 0.6405228758169934
+    },
+    {
+     "limiar": 0.5,
+     "n": 216,
+     "sem_revisao": 0.3673469387755102,
+     "concordancia": 0.7592592592592593,
+     "n_garcia": 81,
+     "acerto_garcia": 0.691358024691358
+    },
+    {
+     "limiar": 0.6,
+     "n": 97,
+     "sem_revisao": 0.1649659863945578,
+     "concordancia": 0.8556701030927835,
+     "n_garcia": 38,
+     "acerto_garcia": 0.8421052631578947
+    },
+    {
+     "limiar": 0.7,
+     "n": 24,
+     "sem_revisao": 0.04081632653061224,
+     "concordancia": 1.0,
+     "n_garcia": 11,
+     "acerto_garcia": 1.0
+    },
+    {
+     "limiar": 0.8,
+     "n": 3,
+     "sem_revisao": 0.00510204081632653,
+     "concordancia": 1.0,
+     "n_garcia": 2,
+     "acerto_garcia": 1.0
+    },
+    {
+     "limiar": 0.9,
+     "n": 0,
+     "sem_revisao": 0.0,
+     "concordancia": null,
+     "n_garcia": 0,
+     "acerto_garcia": null
+    }
+   ]
+  },
+  "Serafim-335m + LogReg": {
+   "limiar": 0.7,
+   "curva": [
+    {
+     "limiar": 0.4,
+     "n": 505,
+     "sem_revisao": 0.858843537414966,
+     "concordancia": 0.7267326732673267,
+     "n_garcia": 160,
+     "acerto_garcia": 0.71875
+    },
+    {
+     "limiar": 0.5,
+     "n": 367,
+     "sem_revisao": 0.6241496598639455,
+     "concordancia": 0.7411444141689373,
+     "n_garcia": 116,
+     "acerto_garcia": 0.6982758620689655
+    },
+    {
+     "limiar": 0.6,
+     "n": 268,
+     "sem_revisao": 0.4557823129251701,
+     "concordancia": 0.7873134328358209,
+     "n_garcia": 77,
+     "acerto_garcia": 0.7532467532467533
+    },
+    {
+     "limiar": 0.7,
+     "n": 178,
+     "sem_revisao": 0.30272108843537415,
+     "concordancia": 0.848314606741573,
+     "n_garcia": 55,
+     "acerto_garcia": 0.8727272727272727
+    },
+    {
+     "limiar": 0.8,
+     "n": 112,
+     "sem_revisao": 0.19047619047619047,
+     "concordancia": 0.8660714285714286,
+     "n_garcia": 35,
+     "acerto_garcia": 0.8857142857142857
+    },
+    {
+     "limiar": 0.9,
+     "n": 59,
+     "sem_revisao": 0.10034013605442177,
+     "concordancia": 0.8305084745762712,
+     "n_garcia": 18,
+     "acerto_garcia": 0.8333333333333334
+    }
+   ]
+  },
+  "multilingual-e5-base + LogReg": {
+   "limiar": 0.7,
+   "curva": [
+    {
+     "limiar": 0.4,
+     "n": 565,
+     "sem_revisao": 0.9608843537414966,
+     "concordancia": 0.7256637168141593,
+     "n_garcia": 176,
+     "acerto_garcia": 0.7329545454545454
+    },
+    {
+     "limiar": 0.5,
+     "n": 476,
+     "sem_revisao": 0.8095238095238095,
+     "concordancia": 0.7563025210084033,
+     "n_garcia": 154,
+     "acerto_garcia": 0.7662337662337663
+    },
+    {
+     "limiar": 0.6,
+     "n": 374,
+     "sem_revisao": 0.6360544217687075,
+     "concordancia": 0.7994652406417112,
+     "n_garcia": 130,
+     "acerto_garcia": 0.8153846153846154
+    },
+    {
+     "limiar": 0.7,
+     "n": 271,
+     "sem_revisao": 0.4608843537414966,
+     "concordancia": 0.8154981549815498,
+     "n_garcia": 97,
+     "acerto_garcia": 0.8556701030927835
+    },
+    {
+     "limiar": 0.8,
+     "n": 197,
+     "sem_revisao": 0.33503401360544216,
+     "concordancia": 0.8730964467005076,
+     "n_garcia": 74,
+     "acerto_garcia": 0.8918918918918919
+    },
+    {
+     "limiar": 0.9,
+     "n": 103,
+     "sem_revisao": 0.17517006802721088,
+     "concordancia": 0.8932038834951457,
+     "n_garcia": 38,
+     "acerto_garcia": 0.7894736842105263
+    }
+   ]
+  },
+  "Qwen3-8B few-shot dinâmico (kNN)": {
+   "limiar": null,
+   "curva": [
+    {
+     "limiar": 0.4,
+     "n": 588,
+     "sem_revisao": 1.0,
+     "concordancia": 0.7380952380952381,
+     "n_garcia": 183,
+     "acerto_garcia": 0.6284153005464481
+    },
+    {
+     "limiar": 0.5,
+     "n": 586,
+     "sem_revisao": 0.9965986394557823,
+     "concordancia": 0.7406143344709898,
+     "n_garcia": 183,
+     "acerto_garcia": 0.6284153005464481
+    },
+    {
+     "limiar": 0.6,
+     "n": 580,
+     "sem_revisao": 0.9863945578231292,
+     "concordancia": 0.7448275862068966,
+     "n_garcia": 181,
+     "acerto_garcia": 0.6298342541436464
+    },
+    {
+     "limiar": 0.7,
+     "n": 573,
+     "sem_revisao": 0.9744897959183674,
+     "concordancia": 0.7486910994764397,
+     "n_garcia": 179,
+     "acerto_garcia": 0.6312849162011173
+    },
+    {
+     "limiar": 0.8,
+     "n": 566,
+     "sem_revisao": 0.9625850340136054,
+     "concordancia": 0.7526501766784452,
+     "n_garcia": 177,
+     "acerto_garcia": 0.632768361581921
+    },
+    {
+     "limiar": 0.9,
+     "n": 554,
+     "sem_revisao": 0.9421768707482994,
+     "concordancia": 0.7563176895306859,
+     "n_garcia": 174,
+     "acerto_garcia": 0.6264367816091954
+    }
+   ]
+  }
+ }
+}

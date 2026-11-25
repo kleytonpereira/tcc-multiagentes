@@ -10,12 +10,18 @@ wheels/
 .venv
 
 # Corpus, listas geradas e resultados: nao sao redistribuidos (licencas das fontes)
-experimentos
-dados/
-execucoes/
+/experimentos
+/dados/
+/execucoes/
 .env
 
 .claude/
 
 # pytest cache
 .pytest_cache/
+
+# reproducao/: so o codigo entra; dados e saidas colocados ali ficam fora
+reproducao/**
+!reproducao/**/
+!reproducao/**/*.py
+!reproducao/**/*.md

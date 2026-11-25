@@ -1,0 +1,5 @@
+{
+ "modelo": "multilingual-e5-base + LogReg",
+ "lider": "Empilhamento (TF-IDF, Serafim, e5)",
+ "melhor_garcia": "Média de probabilidades (TF-IDF, Serafim, e5)"
+}

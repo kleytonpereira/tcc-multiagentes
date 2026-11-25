@@ -1,0 +1,15 @@
+{
+ "itens": 224,
+ "voto": 0.75,
+ "claude": 0.746,
+ "chatgpt": 0.754,
+ "gemini": 0.75,
+ "tres_de_acordo": {
+  "acertos": 149,
+  "itens": 181
+ },
+ "dois_de_tres": {
+  "acertos": 19,
+  "itens": 42
+ }
+}

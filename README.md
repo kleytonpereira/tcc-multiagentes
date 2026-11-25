@@ -15,14 +15,28 @@ documento → G1 → Extrator (Qwen3-8B) → G2 → Analista (e5 + regressão lo
 | `src/tcc_pipeline/` | nós, guardrails, prompts, CLI e aplicação web local |
 | `tests/` | testes automatizados, incluindo os testes de falha provocada de cada guardrail |
 | `scripts/` | avaliação, análise, teste de injeção e geração do notebook |
-| `notebooks/avaliacao.ipynb` | resultados da avaliação nos 148 relatórios, com as saídas salvas |
+| `notebooks/resultados_tcc.ipynb` | **os números do TCC, na ordem dos capítulos**: dados, voto, seleção do motor, conjunto de teste, avaliação, guardrails, piloto e injeção |
+| `notebooks/avaliacao.ipynb` | detalhes da avaliação nos 148 relatórios |
+| `resultados/` | resultados agregados que os notebooks leem (só números, sem texto dos datasets) |
+| `reproducao/` | código que preparou os dados (coleta, voto, tradução) e escolheu o motor do Analista, com a ordem dos passos |
 | `config/padrao.toml` | parâmetros do Extrator, dos guardrails e do Consolidador |
+
+## Reproduzir os resultados
+
+Os notebooks abrem e rodam em qualquer máquina, porque só leem `resultados/`:
+
+```bash
+uv sync
+uv run jupyter lab notebooks/resultados_tcc.ipynb
+```
+
+Quem tiver as fontes chega aos mesmos números assim: coloca os dados em `reproducao/`, roda os passos de `reproducao/README.md`, depois `scripts/exportar_resultados.py`, que reescreve `resultados/`, e `scripts/gerar_notebook_resultados.py`, que reexecuta o notebook.
 
 ## Dados que não estão no repositório
 
 O corpus não é redistribuído, por causa das licenças das fontes: a planilha de Garcia, Hauck e Hahn não declara licença, o PERIL e a lista de McConnell são obras protegidas, o questionário do SEI permite reprodução só para uso interno e a ficha do LLIS não traz campo de licença. Pelo mesmo motivo, também ficam de fora os itens traduzidos, os classificadores treinados e os vetores do perfil do G3.
 
-O código procura esses arquivos na pasta indicada pela variável `TCC_EXPERIMENTOS` (padrão: `experimentos/`, na raiz do repositório). Sem ela, os testes que não dependem de dados rodam, mas a extração e a avaliação não. Como os dados foram montados está descrito no Capítulo 4 do TCC.
+O código procura esses arquivos na pasta indicada pela variável `TCC_EXPERIMENTOS` (padrão: `experimentos/`, na raiz do repositório; para usar a pasta de reprodução, `TCC_EXPERIMENTOS=$PWD/reproducao`). Sem ela, os testes que não dependem de dados rodam, mas a extração e a avaliação não. Como os dados foram montados está descrito no Capítulo 4 do TCC.
 
 ## Como usar
 

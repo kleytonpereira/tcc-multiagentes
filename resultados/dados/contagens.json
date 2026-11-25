@@ -1,0 +1,26 @@
+{
+ "treino_por_base": {
+  "garcia": 230,
+  "llis": 217,
+  "PERIL": 188,
+  "mcconnell": 100
+ },
+ "treino_total": 735,
+ "divisao": {
+  "dev": 588,
+  "teste": 147
+ },
+ "traduzidos_por_base": {
+  "llis": 308,
+  "garcia": 230,
+  "PERIL": 198,
+  "mcconnell": 107
+ },
+ "traduzidos_total": 843,
+ "teste_neutro": 100,
+ "relatorios_longos": 234,
+ "relatorios_bloqueados": 76,
+ "relatorios_restantes": 158,
+ "relatorios_piloto": 10,
+ "relatorios_avaliacao": 148
+}

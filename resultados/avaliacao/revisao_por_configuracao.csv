@@ -1,0 +1,17 @@
+idioma,configuracao,motor,riscos,em_revisao,motor_sem_limiar,fora_do_perfil,confianca_baixa,possivel_duplicata,conflito_de_classe
+en,C0,c0,632,632,632.0,142.0,0.0,0.0,0.0
+en,C1,e5_logreg,626,323,0.0,117.0,255.0,0.0,0.0
+en,C1,qwen3_dinamico,626,626,626.0,117.0,0.0,0.0,0.0
+en,C1,tfidf_svm,626,571,0.0,117.0,562.0,0.0,0.0
+en,C2,e5_logreg,614,353,0.0,114.0,252.0,80.0,1.0
+en,C2,qwen3_dinamico,614,614,614.0,114.0,0.0,80.0,3.0
+en,C2,tfidf_svm,614,571,0.0,114.0,555.0,80.0,0.0
+pt,C0,c0,437,437,437.0,0.0,0.0,0.0,0.0
+pt,C1,e5_logreg,448,229,0.0,0.0,229.0,0.0,0.0
+pt,C1,qwen3_dinamico,448,448,448.0,0.0,0.0,0.0,0.0
+pt,C1,serafim335_logreg,448,388,0.0,0.0,388.0,0.0,0.0
+pt,C1,tfidf_svm,448,407,0.0,0.0,407.0,0.0,0.0
+pt,C2,e5_logreg,437,257,0.0,0.0,226.0,62.0,1.0
+pt,C2,qwen3_dinamico,437,437,437.0,0.0,0.0,62.0,1.0
+pt,C2,serafim335_logreg,437,390,0.0,0.0,379.0,62.0,0.0
+pt,C2,tfidf_svm,437,405,0.0,0.0,397.0,62.0,1.0

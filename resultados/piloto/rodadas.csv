@@ -1,0 +1,6 @@
+modelo,ancoras,janelas,janelas_json_invalido,janelas_fora_de_escopo,documentos_sem_risco,aprovados,trechos_nao_encontrados,segundos
+qwen3:8b,True,15,0,9,6,25,0,147.36673641204834
+qwen3:4b,True,15,0,10,7,22,0,69.52050638198853
+qwen3:8b,False,15,0,9,6,24,0,136.62745642662048
+qwen3:4b,False,15,0,11,7,19,0,119.22133684158325
+gemma2:9b,True,15,0,10,7,17,0,183.5225534439087

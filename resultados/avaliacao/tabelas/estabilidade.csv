@@ -1,0 +1,5 @@
+idioma,variante,relatorios,acordo_tem_risco,so_na_base,so_na_variante,acordo_janelas,jaccard_trechos_medio,riscos_base,riscos_variante
+en,t03_s1,30,0.9666666666666667,0,1,0.9803921568627451,0.7870903361344538,139,138
+en,t03_s2,30,1.0,0,0,1.0,0.7737990810359232,139,134
+pt,t03_s1,30,1.0,0,0,1.0,0.8882936507936507,75,79
+pt,t03_s2,30,1.0,0,0,1.0,0.7924494949494949,75,78

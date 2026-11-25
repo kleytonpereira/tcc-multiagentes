@@ -1,0 +1,5 @@
+{
+ "modelo": "qwen3:8b",
+ "motivos_troca": [],
+ "usar_ancoras": true
+}

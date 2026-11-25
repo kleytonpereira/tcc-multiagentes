@@ -1,0 +1,5 @@
+idioma,configuracao,relatorios,erros,janelas,com_risco,riscos,mediana_por_relatorio,maximo_por_relatorio,json_invalido,janelas_perdidas,eventos_fora_de_escopo,trechos_nao_encontrados,dados_pessoais,frases_de_injecao,horas_llm,tokens_entrada,tokens_saida
+en,C0,148,0,294,74,632,0.5,62,1,0,185,2,272,0,0.9473792433076434,608746,66273
+en,C1,148,0,294,78,626,1.0,70,2,0,177,0,272,0,0.8908682868878046,539543,62743
+pt,C0,148,0,294,44,437,0.0,37,9,2,231,2,272,0,0.932667944431305,766975,63467
+pt,C1,148,0,294,49,448,0.0,51,7,2,225,1,272,0,0.8581249864233864,664635,58302
