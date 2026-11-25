@@ -2,7 +2,7 @@
 # Espera a avaliacao terminar e roda o que depende dela, em ordem. So uma coisa por vez na GPU.
 cd "$(dirname "$0")/.." || exit 1
 export HF_HUB_OFFLINE=1
-AVAL=/home/kleyton/Obsidian/Kleyton/40-TCC/experimentos/pipeline/avaliacao
+AVAL=${TCC_EXPERIMENTOS:-experimentos}/pipeline/avaliacao
 LOG="$AVAL/encadeamento.log"
 
 while pgrep -f '[r]odar_avaliacao.py' >/dev/null; do sleep 60; done

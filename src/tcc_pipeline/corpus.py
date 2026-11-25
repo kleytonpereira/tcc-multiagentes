@@ -11,14 +11,15 @@ from pathlib import Path
 
 import pandas as pd
 
-EXPERIMENTOS = Path(os.environ.get("TCC_EXPERIMENTOS", "/home/kleyton/Obsidian/Kleyton/40-TCC/experimentos"))
+RAIZ = Path(__file__).resolve().parents[2]
+# Pasta com o corpus e os resultados dos experimentos, que nao vem com o repositorio (licencas das fontes).
+EXPERIMENTOS = Path(os.environ.get("TCC_EXPERIMENTOS", RAIZ / "experimentos"))
 LONGOS = EXPERIMENTOS / "datasets-sei" / "llis_longos_extrator.csv"
 ANCORAS = EXPERIMENTOS / "datasets-sei" / "sei_tbq_ancoras_pt.csv"
 MAPA_LLIS = EXPERIMENTOS / "rotulagem_llis" / "mapa_ids.csv"
 ITENS = EXPERIMENTOS / "traducao" / "itens.csv"
 TRADUCAO = EXPERIMENTOS / "traducao" / "traducao_final.csv"
 
-RAIZ = Path(__file__).resolve().parents[2]
 DADOS = RAIZ / "dados"
 LIMPOS = DADOS / "relatorios_limpos.csv"
 PILOTO = DADOS / "relatorios_piloto.csv"

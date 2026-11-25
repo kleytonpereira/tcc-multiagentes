@@ -1,16 +1,17 @@
 """Gera dados/perfil_{idioma}.npz para o G3: embeddings do treino e o limite de "fora do perfil".
 
 O limite e o percentil 5 da maior similaridade de cada item do desenvolvimento com os itens das outras dobras.
-Em portugues usa o Serafim: com o e5, frases sem relacao ficavam tao parecidas com o treino quanto os riscos.
+Os dois idiomas usam o e5, o mesmo encoder do motor. Em portugues, o e5 deixa os textos traduzidos muito parecidos
+e a regra quase nao marca nada: isso e registrado como limite, e nao corrigido com outro encoder.
 """
 import numpy as np
 import pandas as pd
 
 from tcc_pipeline.analista.embeddings import E5, embeddings
-from tcc_pipeline.analista.registro import FINAL, S335
+from tcc_pipeline.analista.registro import FINAL
 from tcc_pipeline.corpus import DADOS
 
-ENCODER = {"pt": S335, "en": E5}
+ENCODER = {"pt": E5, "en": E5}
 
 
 def main():

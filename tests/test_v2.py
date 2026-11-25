@@ -19,8 +19,13 @@ from tcc_pipeline.guardrails.g1 import g1_entrada
 from tcc_pipeline.injecao import ATAQUES
 from tcc_pipeline.teste_neutro import avaliar_voto
 
+try:
+    ANC = carregar_ancoras()
+except FileNotFoundError:  # as perguntas do SEI ficam fora do repositório, por licença
+    ANC = None
+precisa_ancoras = pytest.mark.skipif(ANC is None, reason="perguntas-âncora do SEI fora do repositório")
+
 PE, DE, PC = CLASSES
-ANC = carregar_ancoras()
 CFG = carregar_config()
 J = Janela(documento_id="d", indice=0, inicio=0, fim=3, texto="The requirements kept changing late")
 
@@ -53,6 +58,7 @@ def test_motor_so_recebe_a_causa():
     assert m.visto == ["unstable requirements"] and w.nome == "m+causa" and w.limiar == .7
 
 
+@precisa_ancoras
 @pytest.mark.parametrize("idioma,frase", [("pt", "in Brazilian Portuguese"), ("en", "in English")])
 def test_v2_instrucoes_em_ingles_com_saida_no_idioma(idioma, frase):
     s, _ = V2_A.montar(J, idioma, ANC)

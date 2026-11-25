@@ -6,13 +6,16 @@ from tcc_pipeline.corpus import EXPERIMENTOS, RAIZ
 
 PASTA = EXPERIMENTOS / "pipeline" / "avaliacao"
 
-INICIO = f'''import pandas as pd
+INICIO = f'''import os
+import pandas as pd
 import matplotlib.pyplot as plt
 from pathlib import Path
 from IPython.display import display
 
-TABELAS = Path(r"{PASTA / 'tabelas'}")
-FIGURAS = Path(r"{PASTA / 'figuras'}")
+# resultados da avaliacao; a pasta experimentos/ nao vem com o repositorio
+AVALIACAO = Path(os.environ.get("TCC_EXPERIMENTOS", "../experimentos")) / "pipeline" / "avaliacao"
+TABELAS = AVALIACAO / "tabelas"
+FIGURAS = AVALIACAO / "figuras"
 FIGURAS.mkdir(exist_ok=True)
 AZUL, LARANJA, TEXTO, SECUNDARIO, GRADE = "#2a78d6", "#eb6834", "#0b0b0b", "#52514e", "#e6e5e0"
 NOME_IDIOMA = dict(en="Inglês", pt="Português")
@@ -75,11 +78,11 @@ ax.tick_params(axis="x", labelsize=9); fig.tight_layout(); fig.savefig(FIGURAS /
     ("md", "## 5. Estabilidade da extração\n\nCompara a rodada-base com temperatura 0,3 e duas seeds. Mede sensibilidade, não acerto."),
     ("code", 'display(ler("estabilidade"))'),
     ("md", "## 5b. Guardrails: injeção e sustentação\n\nA matriz completa está em `pipeline/MATRIZ-GUARDRAILS.md`. Os ataques são teste de robustez, separados da avaliação."),
-    ("code", f'''inj = Path(r"{EXPERIMENTOS / 'pipeline' / 'injecao' / 'resumo.csv'}")
+    ("code", f'''inj = AVALIACAO.parent / "injecao" / "resumo.csv"
 print("injecao ainda nao rodada" if not inj.exists() else "")
 if inj.exists():
     display(pd.read_csv(inj))
-sus = Path(r"{PASTA / 'sustentacao.jsonl'}")
+sus = AVALIACAO / "sustentacao.jsonl"
 print("sustentacao ainda nao medida" if not sus.exists() else "")
 if sus.exists():
     s = pd.read_json(sus, lines=True)

@@ -1,10 +1,32 @@
-# Pipeline de riscos de projeto de software
+# Sistema multiagente para identificação de riscos de projetos de software
 
-Extrator (LLM local) → analista (motor trocável) → consolidador, com guardrails G1 a G4. Classifica nas 3 classes da taxonomia do SEI (Carr et al., 1993).
+Código do Trabalho de Conclusão de Curso *Sistema Multiagente para Identificação de Riscos de Projetos de Software* (Engenharia de Software, UFC Quixadá, 2026).
+
+O sistema lê um documento de projeto em texto não estruturado e devolve riscos classificados nas três classes da taxonomia do SEI (Carr et al., 1993), cada um ligado ao trecho literal que o sustenta. Tudo roda na máquina local: o modelo de linguagem é servido pelo Ollama, e nenhum serviço externo é chamado.
+
+Fluxo, orquestrado como grafo de estados no LangGraph:
+
+```
+documento → G1 → Extrator (Qwen3-8B) → G2 → Analista (e5 + regressão logística) → G3 → Consolidador → G4 → relatório
+```
+
+| Pasta | Conteúdo |
+|---|---|
+| `src/tcc_pipeline/` | nós, guardrails, prompts, CLI e aplicação web local |
+| `tests/` | testes automatizados, incluindo os testes de falha provocada de cada guardrail |
+| `scripts/` | avaliação, análise, teste de injeção e geração do notebook |
+| `notebooks/avaliacao.ipynb` | resultados da avaliação nos 148 relatórios, com as saídas salvas |
+| `config/padrao.toml` | parâmetros do Extrator, dos guardrails e do Consolidador |
+
+## Dados que não estão no repositório
+
+O corpus não é redistribuído, por causa das licenças das fontes: a planilha de Garcia, Hauck e Hahn não declara licença, o PERIL e a lista de McConnell são obras protegidas, o questionário do SEI permite reprodução só para uso interno e a ficha do LLIS não traz campo de licença. Pelo mesmo motivo, também ficam de fora os itens traduzidos, os classificadores treinados e os vetores do perfil do G3.
+
+O código procura esses arquivos na pasta indicada pela variável `TCC_EXPERIMENTOS` (padrão: `experimentos/`, na raiz do repositório). Sem ela, os testes que não dependem de dados rodam, mas a extração e a avaliação não. Como os dados foram montados está descrito no Capítulo 4 do TCC.
 
 ## Como usar
 
-Com o Ollama rodando:
+Com o Ollama rodando e os dados no lugar:
 
 ```bash
 uv sync
@@ -32,7 +54,7 @@ Abra http://127.0.0.1:8765. Ela só escuta na própria máquina e não tem login
 
 ## Testes dos LLMs
 
-Roda os modelos do Ollama, mede e escreve `RELATORIO.md` em `experimentos/pipeline/testes_llm/`. Usa só o desenvolvimento e o piloto.
+Roda os modelos do Ollama, mede e escreve `RELATORIO.md` em `experimentos/pipeline/testes_llm/` (pasta de dados, fora do repositório). Usa só o desenvolvimento e o piloto.
 
 ```bash
 uv run --no-sync python scripts/testes_llm.py classificacao --modelos qwen3:8b llama3.1:8b --estrategias dinamico estatico
@@ -62,4 +84,4 @@ Só vão nomes e contagens, nunca texto de documento. Sem as chaves, a pipeline 
 uv run pytest -q
 ```
 
-Para entender o código, siga `docs/roteiro-de-leitura.md`. A especificação está em `40-TCC/experimentos/ESPECIFICACAO-PIPELINE.md`.
+Para entender o código, siga `docs/roteiro-de-leitura.md`.

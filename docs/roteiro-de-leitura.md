@@ -1,11 +1,11 @@
 # Roteiro de leitura do código
 
-Leia nesta ordem. Em cada arquivo, tente responder às perguntas antes de seguir. Quando travar, peça ajuda em modo de estudo.
+Leia nesta ordem. Em cada arquivo, tente responder às perguntas antes de seguir.
 
 ## Como rodar os testes
 
 ```bash
-cd ~/projetos/tcc-multiagentes
+cd tcc-multiagentes
 uv run pytest -q
 ```
 
@@ -94,7 +94,7 @@ uv run pytest -q
 Para trocar de motor, basta mudar um argumento:
 
 ```bash
-cd ~/projetos/tcc-multiagentes
+cd tcc-multiagentes
 uv run tcc-pipeline --lote 1489 --idioma pt --motor e5_logreg
 ```
 
@@ -131,7 +131,7 @@ uv run tcc-pipeline --lote 1489 --idioma pt --motor e5_logreg
 | `tests/test_ponta_a_ponta.py` | O grafo inteiro nas três configurações, sem GPU |
 
 ```bash
-cd ~/projetos/tcc-multiagentes
+cd tcc-multiagentes
 uv run tcc-pipeline --lote 1489 --idioma en --configuracao C0
 ```
 

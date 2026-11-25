@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Uma linha por minuto com memoria, carga e GPU. Se a maquina travar, a ultima linha mostra como ela estava.
-LOG=/home/kleyton/Obsidian/Kleyton/40-TCC/experimentos/pipeline/avaliacao/saude.log
+cd "$(dirname "$0")/.." || exit 1
+LOG=${TCC_EXPERIMENTOS:-experimentos}/pipeline/avaliacao/saude.log
 while pgrep -f '[r]etomar_tudo|[e]ncadear_v2' >/dev/null; do
     { printf '%s ' "$(date '+%d/%m %H:%M:%S')"
       free -m | awk '/Mem:/{printf "ram_disp=%sMB ",$7} /Swap:/{printf "swap_usado=%sMB ",$3}'

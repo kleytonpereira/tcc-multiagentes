@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Espera a primeira cadeia terminar e roda o teste de injecao (GPU), a sustentacao (CPU), a matriz e o notebook.
 cd "$(dirname "$0")/.." || exit 1
-AVAL=/home/kleyton/Obsidian/Kleyton/40-TCC/experimentos/pipeline/avaliacao
+AVAL=${TCC_EXPERIMENTOS:-experimentos}/pipeline/avaliacao
 LOG="$AVAL/encadeamento.log"
 
 while pgrep -f '[e]ncadear_pos_avaliacao' >/dev/null; do sleep 60; done

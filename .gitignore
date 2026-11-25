@@ -9,7 +9,8 @@ wheels/
 # Virtual environments
 .venv
 
-# Listas geradas e resultados de execucao
+# Corpus, listas geradas e resultados: nao sao redistribuidos (licencas das fontes)
+experimentos
 dados/
 execucoes/
 .env

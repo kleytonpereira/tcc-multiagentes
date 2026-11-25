@@ -2,7 +2,7 @@
 # Medicoes da V2 em sequencia: primeiro a CPU, depois a GPU, uma coisa por vez. Uma falha nao impede as seguintes.
 cd "$(dirname "$0")/.." || exit 1
 export HF_HUB_OFFLINE=1
-LOG=/home/kleyton/Obsidian/Kleyton/40-TCC/experimentos/pipeline/v2/execucao.log
+LOG=${TCC_EXPERIMENTOS:-experimentos}/pipeline/v2/execucao.log
 
 etapa() {
     echo "=== $1 $(date +%H:%M)" >> "$LOG"

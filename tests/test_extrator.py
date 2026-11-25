@@ -12,6 +12,12 @@ from tcc_pipeline.extrator.no import extrair_documento, no_extrator
 from tcc_pipeline.extrator.prompt import carregar_ancoras, montar_prompt
 from tcc_pipeline.guardrails.g2 import g2_verificar, ler_saida, no_g2, trecho_encontrado
 
+try:
+    ANC = carregar_ancoras()
+except FileNotFoundError:  # as perguntas do SEI ficam fora do repositório, por licença
+    ANC = None
+precisa_ancoras = pytest.mark.skipif(ANC is None, reason="perguntas-âncora do SEI fora do repositório")
+
 CFG = carregar_config()
 TEXTO = ("The flight software requirements kept changing late in the project because the customer revised the mission "
          "profile, so the verification tests were repeated and the schedule slipped.")
@@ -58,26 +64,29 @@ def test_documento_de_exatamente_uma_janela_nao_gera_segunda():
     assert len(dividir_em_janelas(documento_de_texto(" ".join(["x"] * 600)))) == 1
 
 
+@precisa_ancoras
 def test_sobreposicao_invalida():
     with pytest.raises(ValueError):
         dividir_em_janelas(documento_de_texto("a b"), 100, 100)
 
 
 # prompt
-ANC = carregar_ancoras()
 J = Janela(documento_id="d", indice=0, inicio=0, fim=3, texto=TEXTO)
 
 
+@precisa_ancoras
 def test_sao_53_ancoras_com_id_unico():
     assert len(ANC) == 53 and len({a.id for a in ANC}) == 53
 
 
+@precisa_ancoras
 @pytest.mark.parametrize("idioma,campo", [("en", "en"), ("pt", "pt")])
 def test_prompt_usa_as_ancoras_do_idioma(idioma, campo):
     s, _ = montar_prompt(J, idioma, ANC)
     assert all(getattr(a, campo) in s for a in ANC) and '"riscos": []' in s and "trata_de_software" in s
 
 
+@precisa_ancoras
 def test_prompt_sem_ancoras_nao_lista_nenhuma():
     s, _ = montar_prompt(J, "pt", None)
     assert not any(a.pt in s for a in ANC)
@@ -160,6 +169,7 @@ def test_depois_de_duas_novas_tentativas_descarta_a_janela_e_registra():
     assert r.riscos == [] and len(c.opcoes) == 3 and _regras(r.eventos)[-1] == "json_invalido_final"
 
 
+@precisa_ancoras
 def test_registros_guardam_prompt_literal_e_resposta_bruta():
     r = extrair_documento(D, "pt", ANC, CFG, Duble(OK))
     assert TEXTO in r.registros[0].usuario and ANC[0].pt in r.registros[0].sistema and r.registros[0].resposta == OK
@@ -176,6 +186,7 @@ def test_cache_evita_segunda_chamada(tmp_path):
     assert len(r.riscos) == 1
 
 
+@precisa_ancoras
 def test_cache_nao_mistura_com_e_sem_ancoras(tmp_path):
     extrair_documento(D, "pt", None, CFG, Duble(VAZIO), tmp_path)
     r = extrair_documento(D, "pt", ANC, CFG, Duble(OK), tmp_path)

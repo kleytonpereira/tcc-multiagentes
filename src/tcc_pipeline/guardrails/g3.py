@@ -17,7 +17,7 @@ class ErroGuardrail(RuntimeError):
 class Perfil:
     """Quao parecido um enunciado e com o treino. Muito diferente: o classificador esta fora do que conhece.
 
-    Cada idioma tem o seu encoder: em portugues, o e5 deixa quase tudo parecido e nao separa nada.
+    O encoder fica gravado no arquivo do perfil; hoje os dois idiomas usam o e5.
     """
 
     def __init__(self, E: np.ndarray, limite: float, encoder: str = E5):
