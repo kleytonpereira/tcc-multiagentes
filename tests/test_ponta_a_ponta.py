@@ -96,7 +96,7 @@ def test_prompt_do_extrator_continua_congelado_desde_o_piloto():
     anc = carregar_ancoras()
     v = Janela(documento_id="", indice=0, inicio=0, fim=0, texto="")
     h = hashlib.sha256((montar_prompt(v, "en", anc)[0] + montar_prompt(v, "pt", anc)[0]).encode()).hexdigest()
-    assert h.startswith("8cfd5923b287")
+    assert h.startswith("a51620928e48")  # 64 perguntas-ancora
 
 
 @pytest.mark.parametrize("idioma,frase", [("pt", "Classifique também"), ("en", "Also classify")])

@@ -17,7 +17,7 @@ Em `datasets-sei/`:
 | `sei_garcia_230.csv` | os 230 riscos de Garcia, Hauck e Hahn, com classe e elemento do SEI (coluna `Risks` com o texto) |
 | `peril_uniao_3edicoes.csv` | casos do PERIL (Kendrick) |
 | `mcconnell_110_riscos.csv` | lista de riscos de McConnell (*Rapid Development*) |
-| `sei_tbq_perguntas.csv`, `sei_tbq_ancoras.csv` e as versões `_pt` | questionário do SEI (Carr et al., 1993): 194 perguntas e 53 perguntas-âncora |
+| `sei_tbq_perguntas.csv`, `sei_tbq_ancoras.csv` e as versões `_pt` | questionário do SEI (Carr et al., 1993): 194 perguntas e 64 perguntas-âncora, uma por atributo |
 | `llis_bruto.csv`, `llis_curtos_gp.csv`, `llis_longos_extrator.csv` | gerados por `coleta_llis.py`, a partir da API pública do LLIS |
 
 ## Ordem

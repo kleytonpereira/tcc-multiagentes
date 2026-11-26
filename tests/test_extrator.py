@@ -75,8 +75,8 @@ J = Janela(documento_id="d", indice=0, inicio=0, fim=3, texto=TEXTO)
 
 
 @precisa_ancoras
-def test_sao_53_ancoras_com_id_unico():
-    assert len(ANC) == 53 and len({a.id for a in ANC}) == 53
+def test_sao_64_ancoras_com_id_unico():
+    assert len(ANC) == 64 and len({a.id for a in ANC}) == 64
 
 
 @precisa_ancoras

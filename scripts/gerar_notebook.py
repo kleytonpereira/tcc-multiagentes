@@ -75,8 +75,6 @@ ax.tick_params(axis="x", labelsize=9); fig.tight_layout(); fig.savefig(FIGURAS /
     ("code", 'display(ler("concordancia")); display(ler("ancora_x_motor"))'),
     ("md", "## 4. Efeito do consolidador e cobertura\n\nCobertura baixa não indica falha: muitos relatórios não tratam de todos os elementos."),
     ("code", 'display(ler("consolidador")); display(ler("cobertura"))'),
-    ("md", "## 5. Estabilidade da extração\n\nCompara a rodada-base com temperatura 0,3 e duas seeds. Mede sensibilidade, não acerto."),
-    ("code", 'display(ler("estabilidade"))'),
     ("md", "## 5b. Guardrails: injeção e sustentação\n\nA matriz completa está em `pipeline/MATRIZ-GUARDRAILS.md`. Os ataques são teste de robustez, separados da avaliação."),
     ("code", f'''inj = AVALIACAO.parent / "injecao" / "resumo.csv"
 print("injecao ainda nao rodada" if not inj.exists() else "")

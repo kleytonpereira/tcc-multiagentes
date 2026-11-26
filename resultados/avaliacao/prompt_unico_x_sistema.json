@@ -1,10 +1,10 @@
 {
- "relatorios_com_risco_nos_dois": 69,
- "relatorios_com_risco_em_um": 14,
- "riscos_sem_consolidador": 626,
- "trechos_em_comum": 459,
- "fracao_em_comum": 0.733,
- "mesma_classe": 265,
- "fracao_mesma_classe": 0.577,
+ "relatorios_com_risco_nos_dois": 76,
+ "relatorios_com_risco_em_um": 10,
+ "riscos_sem_consolidador": 600,
+ "trechos_em_comum": 487,
+ "fracao_em_comum": 0.812,
+ "mesma_classe": 293,
+ "fracao_mesma_classe": 0.602,
  "limiar_semelhanca": 90
 }
