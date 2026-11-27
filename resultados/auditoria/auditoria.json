@@ -1,0 +1,140 @@
+{
+ "quadro": {
+  "saida": "sistema completo, caminho em inglês, e5 no Analista",
+  "riscos": 582,
+  "relatorios": 82
+ },
+ "amostra": {
+  "itens": 100,
+  "relatorios": 66,
+  "sementes": [
+   2026112601,
+   2026112602
+  ],
+  "avaliadores": 1
+ },
+ "criterios": {
+  "causa": {
+   "sim": 81,
+   "itens": 100,
+   "ic95_wilson": [
+    0.7222,
+    0.8749
+   ]
+  },
+  "escopo_entre_causa": {
+   "sim": 46,
+   "itens": 81
+  },
+  "risco_unico_entre_causa": {
+   "sim": 81,
+   "itens": 81
+  },
+  "aceitos": {
+   "sim": 46,
+   "itens": 100
+  }
+ },
+ "rejeitados": {
+  "total": 54,
+  "no_escopo": 35,
+  "na_causa": 19,
+  "no_risco_unico": 0,
+  "na_causa_e_fora_do_escopo": 19
+ },
+ "classe": {
+  "causa_sim": {
+   "concordam": 45,
+   "itens": 81,
+   "ic95_wilson": [
+    0.4473,
+    0.6588
+   ],
+   "kappa_cohen": 0.3088,
+   "matriz": {
+    "A": {
+     "A": 25,
+     "B": 2,
+     "C": 3
+    },
+    "B": {
+     "A": 12,
+     "B": 16,
+     "C": 9
+    },
+    "C": {
+     "A": 4,
+     "B": 6,
+     "C": 4
+    }
+   }
+  },
+  "escopo_sim": {
+   "concordam": 21,
+   "itens": 46,
+   "ic95_wilson": [
+    0.3215,
+    0.5982
+   ],
+   "kappa_cohen": 0.1809,
+   "matriz": {
+    "A": {
+     "A": 6,
+     "B": 0,
+     "C": 1
+    },
+    "B": {
+     "A": 9,
+     "B": 12,
+     "C": 6
+    },
+    "C": {
+     "A": 4,
+     "B": 5,
+     "C": 3
+    }
+   }
+  },
+  "escopo_nao": {
+   "concordam": 24,
+   "itens": 35,
+   "ic95_wilson": [
+    0.5202,
+    0.8145
+   ],
+   "kappa_cohen": 0.3956,
+   "matriz": {
+    "A": {
+     "A": 19,
+     "B": 2,
+     "C": 2
+    },
+    "B": {
+     "A": 3,
+     "B": 4,
+     "C": 3
+    },
+    "C": {
+     "A": 0,
+     "B": 1,
+     "C": 1
+    }
+   }
+  },
+  "legenda": {
+   "A": "Engenharia de Produto",
+   "B": "Ambiente de Desenvolvimento",
+   "C": "Restrições de Programa"
+  }
+ },
+ "observacoes": {
+  "itens": 11,
+  "por_tema": {
+   "risco descrito de outro jeito": 3,
+   "dúvida sobre a classe": 2,
+   "trecho não sustenta o enunciado, ou só em parte": 4,
+   "recomendação, e não risco": 1,
+   "dúvida entre risco e prática correta": 1
+  }
+ }
+}

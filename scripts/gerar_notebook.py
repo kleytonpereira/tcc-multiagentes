@@ -85,8 +85,7 @@ print("sustentacao ainda nao medida" if not sus.exists() else "")
 if sus.exists():
     s = pd.read_json(sus, lines=True)
     display(s.groupby(["idioma", "configuracao"]).agg(riscos=("fraca", "size"), marcados=("fraca", "sum"), entailment=("entailment", "mean"), contradiction=("contradiction", "mean")).reset_index())'''),
-    ("md", "## 6. Auditoria humana\n\nSó aparece depois de as planilhas serem preenchidas. Precisão e acerto valem só para esta amostra, e não há medida de revocação."),
-    ("code", 'for nome in ("auditoria", "auditoria_classe", "auditoria_janelas", "sustentacao_auditoria"):\n    t = ler(nome)\n    print(nome, "ainda nao preenchida" if t is None else "")\n    if t is not None:\n        display(t)'),
+    ("md", "## 6. Auditoria humana\n\nA auditoria do TCC, com 100 riscos sorteados da saída do sistema completo no caminho em inglês, está na seção 5 de `resultados_tcc.ipynb`, a partir de `resultados/auditoria/auditoria.json`. A planilha julgada não está no repositório, porque traz os enunciados e os trechos dos relatórios. Não há medida de revocação."),
 ]
 
 

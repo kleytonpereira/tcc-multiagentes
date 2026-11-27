@@ -191,6 +191,11 @@ def main():
     rodadas, decisao = rodadas_do_piloto()
     rodadas.to_csv(SAIDA / "piloto" / "rodadas.csv", index=False)
     (SAIDA / "piloto" / "decisao.json").write_text(json.dumps(decisao, indent=1))
+    aud = EXPERIMENTOS / "auditoria" / "auditoria.json"
+    if aud.exists():
+        copiar(aud, SAIDA / "auditoria" / "auditoria.json")
+    else:
+        print("auditoria: falta auditoria/auditoria.json na pasta dos experimentos (ver reproducao/auditoria/README.md)")
     print(f"resultados em {SAIDA.relative_to(RAIZ)}/:", sorted(str(p.relative_to(SAIDA)) for p in SAIDA.rglob("*") if p.is_file()))
 
 

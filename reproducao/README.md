@@ -1,6 +1,6 @@
 # Reprodução dos experimentos
 
-Esta pasta tem o código que preparou os dados e escolheu o motor do Analista. Os dados não vêm junto, por causa das licenças das fontes (ver o README da raiz). Quem tiver as fontes deve colocá-las nas pastas abaixo, ao lado dos scripts, e rodar os passos na ordem. O `.gitignore` impede que qualquer arquivo de dados colocado aqui entre no repositório.
+Esta pasta tem o código que preparou os dados, escolheu o motor do Analista e analisou a auditoria humana. Os dados não vêm junto, por causa das licenças das fontes (ver o README da raiz). Quem tiver as fontes deve colocá-las nas pastas abaixo, ao lado dos scripts, e rodar os passos na ordem. O `.gitignore` impede que qualquer arquivo de dados colocado aqui entre no repositório.
 
 Para o sistema usar esta pasta, aponte a variável de ambiente para ela:
 
@@ -39,6 +39,7 @@ Em `datasets-sei/`:
 5. **Sistema e avaliação**, na raiz do repositório:
    - `scripts/gerar_listas.py`, `scripts/preparar_perfil.py`, `scripts/rodar_avaliacao.py` e `scripts/analisar_avaliacao.py`;
    - piloto: `scripts/rodar_piloto.py`; teste de injeção: `scripts/rodar_injecao.py`.
-6. **Resultados:** `scripts/exportar_resultados.py` reescreve `resultados/`, e `scripts/gerar_notebook_resultados.py`, o notebook `notebooks/resultados_tcc.ipynb`.
+6. **Auditoria humana** (Seções 4.5 e 5.3), em `auditoria/`: `sortear.py`, o julgamento da planilha cega e `analisar.py` (ver `auditoria/README.md`).
+7. **Resultados:** `scripts/exportar_resultados.py` reescreve `resultados/`, e `scripts/gerar_notebook_resultados.py`, o notebook `notebooks/resultados_tcc.ipynb`.
 
 Os modelos de linguagem locais rodam pelo Ollama. Os passos com modelos grandes precisam de GPU, e o tempo de cada um está no TCC.

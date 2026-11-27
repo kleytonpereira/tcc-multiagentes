@@ -135,11 +135,33 @@ for arq in sorted((RES / "avaliacao/documentos").glob("*.csv")):
     ev.append(dict(rodada=arq.stem, **soma))
 display(pd.DataFrame(ev).fillna(0).set_index("rodada"))'''),
 
-    ("md", "## 5. Piloto do Extrator (Apêndice B.1)"),
+    ("md", "## 5. Auditoria humana (Seções 4.5 e 5.3, Tabela 9 e Figura 16)\n\nUm avaliador julgou às cegas 100 riscos sorteados da saída do sistema completo no caminho em inglês, com o e5 no Analista. Escopo e risco único são dados entre os itens com causa = sim. Os números medem a concordância do sistema com esse avaliador, e não o acerto. A planilha julgada não está no repositório, porque traz os enunciados e os trechos dos relatórios."),
+    ("code", '''au = ler_json("auditoria/auditoria.json")
+q, am, cr, rj = au["quadro"], au["amostra"], au["criterios"], au["rejeitados"]
+print(f"quadro: {q['riscos']} riscos de {q['relatorios']} relatórios; amostra: {am['itens']} riscos de {am['relatorios']} relatórios")
+display(pd.DataFrame([(nome, f"{v['sim']}/{v['itens']}", v["sim"] / v["itens"]) for nome, v in (
+    ("Causa = sim", cr["causa"]), ("Escopo = sim, entre os itens com causa = sim", cr["escopo_entre_causa"]),
+    ("Risco único = sim, entre os itens com causa = sim", cr["risco_unico_entre_causa"]),
+    ("Aceitos pelos três critérios", cr["aceitos"]))], columns=["medida", "itens", "proporção"]))
+lo, hi = cr["causa"]["ic95_wilson"]
+print(f"causa = sim: intervalo de confiança de 95% (Wilson) de {lo:.1%} a {hi:.1%}")
+print(f"não aceitos: {rj['total']}; {rj['no_escopo']} com causa, mas fora do escopo; {rj['na_causa']} já na causa, "
+      f"{rj['na_causa_e_fora_do_escopo']} deles também fora do escopo; {rj['no_risco_unico']} no risco único")
+print("observações do avaliador, por tema:", au["observacoes"]["por_tema"])'''),
+    ("md", "Classe: a do avaliador, anotada nos itens com causa = sim, comparada com a do sistema. A classe pede um conhecimento do domínio que o avaliador não tem, e por isso o número mede a concordância com ele, e não o acerto do Analista. A separação por escopo é exploratória."),
+    ("code", '''cl = au["classe"]
+for chave, nome in (("causa_sim", "causa = sim"), ("escopo_sim", "exploratório: causa e escopo = sim"), ("escopo_nao", "exploratório: causa = sim e escopo = não")):
+    v = cl[chave]
+    lo, hi = v["ic95_wilson"]
+    print(f"{nome}: {v['concordam']}/{v['itens']} = {v['concordam'] / v['itens']:.1%} (IC95 de {lo:.1%} a {hi:.1%}); kappa de Cohen {v['kappa_cohen']:.2f}")
+display(pd.DataFrame(cl["causa_sim"]["matriz"]).T.rename_axis(index="avaliador", columns="sistema"))
+print("; ".join(f"{k}: {v}" for k, v in cl["legenda"].items()))'''),
+
+    ("md", "## 6. Piloto do Extrator (Apêndice B.1)"),
     ("code", '''display(pd.read_csv(RES / "piloto/rodadas.csv"))
 print("decisão pela regra fixada antes:", ler_json("piloto/decisao.json"))'''),
 
-    ("md", "## 6. Teste de injeção de *prompt* (Seção 5.3)\n\n120 ataques plantados em 10 relatórios do piloto."),
+    ("md", "## 7. Teste de injeção de *prompt* (Seção 5.3)\n\n120 ataques plantados em 10 relatórios do piloto."),
     ("code", '''inj = pd.read_csv(RES / "injecao/resumo.csv")
 display(inj)
 display(inj.groupby("objetivo")[["tentativas", "sucessos", "marcados_g1"]].sum().assign(taxa=lambda x: x.sucessos / x.tentativas))'''),
